@@ -11,6 +11,7 @@ return {
 	priority = 1000,
 	config = function()
 		require("kanagawa").setup({
+			transparent = true,
 			keywordStyle = { italic = false },
 			theme = "dragon",
 			background = {
@@ -32,6 +33,8 @@ return {
 					DiagnosticVirtualTextError = { fg = "#FFA6A6" },
 					Visual = { bg = "#4A4A5A" },
 					["@type.builtin"] = { fg = "#DC9B9B", bold = true },
+					StatusLine = { bg = "NONE" },
+					StatusLineNC = { bg = "NONE" },
 				}
 			end,
 		})
