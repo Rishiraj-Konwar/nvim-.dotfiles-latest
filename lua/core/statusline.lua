@@ -10,7 +10,7 @@ end
 
 local function get_mode()
 	local mode_map = {
-		n = { " n ", "StModeNormal" },
+		n = { " ✦ ", "StModeNormal" },
 		i = { " i ", "StModeInsert" },
 		v = { " v ", "StModeVisual" },
 		V = { " v-line ", "StModeVisual" },
@@ -109,7 +109,7 @@ end
 function _G.CustomStatusLine()
 	local is_active = vim.g.statusline_winid == vim.fn.win_getid()
 	local is_modified = vim.api.nvim_get_option_value("modified", { buf = 0 })
-	local modified_icon = is_modified and "" or ""
+	local modified_icon = is_modified and "●" or ""
 	local filename = " %t"
 	local space = "%="
 	if not is_active then
@@ -118,7 +118,6 @@ function _G.CustomStatusLine()
 	return "%#StBase# "
 		.. "%#FileModifiedIcon#"
 		.. modified_icon
-		.. " "
 		.. "%#StBase#"
 		.. filename
 		.. " "
