@@ -23,7 +23,9 @@ return {
 				vim.api.nvim_set_hl(0, "WinBar", { bg = "NONE" })
 				vim.api.nvim_set_hl(0, "WinBarNC", { bg = "NONE" })
 				vim.api.nvim_set_hl(0, "Delimiter", { fg = "#83A598" })
-				vim.api.nvim_set_hl(0, "Visual", { bg = "#83A598", fg = "#2E353B", bold = true })
+				vim.api.nvim_set_hl(0, "Visual", { bg = "#e67e81", fg = "#2E353B", bold = true })
+				vim.api.nvim_set_hl(0, "Type", { fg = "#e67e81" })
+				vim.api.nvim_set_hl(0, "@type.builtin", { fg = "#e67e81" })
 			end,
 		})
 		vim.cmd([[colorscheme monoglow]])
