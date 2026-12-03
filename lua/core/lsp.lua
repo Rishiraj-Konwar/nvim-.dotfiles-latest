@@ -36,8 +36,15 @@ vim.keymap.set({ "i", "s" }, "<C-k>", function()
 end, { expr = true, silent = true })
 
 vim.keymap.set("i", "<CR>", function()
-  return vim.fn.pumvisible() == 1 and "<C-y>" or "<CR>"
-end, { expr = true })
+  if vim.fn.pumvisible() == 1 then
+    if vim.fn.complete_info({ "selected" }).selected ~= -1 then
+      return vim.api.nvim_replace_termcodes("<C-y>", true, false, true)
+    end
+    return vim.api.nvim_replace_termcodes("<C-e>", true, false, true)
+      .. require("nvim-autopairs").autopairs_cr()
+  end
+  return require("nvim-autopairs").autopairs_cr()
+end, { expr = true, replace_keycodes = false, silent = true })
 
 vim.keymap.set("i", "<C-Space>", function()
   if vim.lsp.completion then
