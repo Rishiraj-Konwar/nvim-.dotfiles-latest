@@ -5,7 +5,7 @@ require("core.lazy")
 require("core.statusline")
 
 vim.lsp.enable("pyright")
-vim.lsp.enable("ts_ls")
+vim.lsp.enable("tsc")
 vim.lsp.enable("gopls")
 vim.lsp.enable("jdtls")
 vim.lsp.enable("clangd")
@@ -16,3 +16,5 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.treesitter.start()
 	end,
 })
+
+require("core.lsp")
