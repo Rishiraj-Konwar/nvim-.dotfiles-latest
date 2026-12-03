@@ -18,8 +18,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.keymap.set({"i", "s"}, "<C-j>", function()
   if vim.fn.pumvisible() == 1 then
     return "<C-n>"
-  elseif vim.snippet.active({ direction = 1 }) then
-    return "<Cmd>lua vim.snippet.jump(1)<CR>"
   else
     return "<C-j>"
   end 
@@ -28,23 +26,18 @@ end, { expr = true, silent = true})
 vim.keymap.set({ "i", "s" }, "<C-k>", function()
   if vim.fn.pumvisible() == 1 then
     return "<C-p>"
-  elseif vim.snippet.active({ direction = -1 }) then
-    return "<Cmd>lua vim.snippet.jump(-1)<CR>"
   else
     return "<C-k>"
   end
 end, { expr = true, silent = true })
 
-vim.keymap.set("i", "<CR>", function()
-  if vim.fn.pumvisible() == 1 then
-    if vim.fn.complete_info({ "selected" }).selected ~= -1 then
-      return vim.api.nvim_replace_termcodes("<C-y>", true, false, true)
-    end
-    return vim.api.nvim_replace_termcodes("<C-e>", true, false, true)
-      .. require("nvim-autopairs").autopairs_cr()
+vim.keymap.set({ "i", "s" }, "<Space>", function()
+  if vim.fn.pumvisible() == 1 and vim.fn.complete_info({ "selected" }).selected ~= -1  then
+    return "<C-y>"
+  else
+    return "<Space>"
   end
-  return require("nvim-autopairs").autopairs_cr()
-end, { expr = true, replace_keycodes = false, silent = true })
+end, { expr = true, silent = true })
 
 vim.keymap.set("i", "<C-Space>", function()
   if vim.lsp.completion then
