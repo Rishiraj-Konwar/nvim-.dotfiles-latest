@@ -2,17 +2,13 @@ return {
 	"folke/snacks.nvim",
 	priority = 1000,
 	lazy = false,
-	dependencies = { "amansingh-afk/milli.nvim" },
 	opts = function()
-		local splash = require("milli").load({ splash = "frames5" })
 		return {
 			dashboard = {
 				enabled = true,
-				preset = {
-					header = table.concat(splash.frames[1], "\n"),
-				},
 				sections = {
-					{ section = "header", padding = 2 },
+					{ section = "header", padding = 1 },
+          { text = "hazz4rdガキ", align = "center", padding = 1 },
 					{
 						text = {
 							{ "  ", hl = "SnacksDashboardIcon" },
@@ -48,6 +44,5 @@ return {
 	end,
 	config = function(_, opts)
 		require("snacks").setup(opts)
-		require("milli").snacks({ splash = "frames5", loop = true })
 	end,
 }

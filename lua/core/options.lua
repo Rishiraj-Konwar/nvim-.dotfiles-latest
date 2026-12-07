@@ -26,6 +26,8 @@ opt.backup = false
 opt.winbar = " "
 opt.clipboard:append("unnamedplus")
 
+vim.opt.shortmess:append("I")
+
 vim.diagnostic.config({
 	virtual_text = true,
 	signs = {

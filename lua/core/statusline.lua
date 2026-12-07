@@ -12,6 +12,7 @@ local function get_mode()
 	local mode_map = {
 		n = { " ✦ ", "StModeNormal" },
 		i = { " i ", "StModeInsert" },
+		ic = { " i ", "StModeInsert" },
 		v = { " v ", "StModeVisual" },
 		V = { " v-line ", "StModeVisual" },
 		["\22"] = { " v-block ", "StModeVisual" },
